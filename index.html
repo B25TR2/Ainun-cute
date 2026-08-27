@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffe9f0">
-<title>10 pertanyaan buat kamu ✨</title>
+<title>10 little questions buat via ✨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <style>
   :root{ --ink:#4b4453; --muted:#8a8296; --coral:#ff7a59; --pink:#ff5e8a; }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -98,18 +99,25 @@
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 </style>
 </head>
+
 <body>
 <div id="hearts"></div>
 <main class="card" id="card"></main>
+
 <audio id="bgMusic" src="kon.mp3" loop preload="auto"></audio>
+
 <div id="musicPill" class="music hidden">
-  <button id="mMain" class="m-btn" title="musik"><span class="eq"><i></i><i></i><i></i></span><span class="m-ico">🎵</span></button>
+  <button id="mMain" class="m-btn" title="music">
+    <span class="eq"><i></i><i></i><i></i></span>
+    <span class="m-ico">🎵</span>
+  </button>
 </div>
+
 <div id="toast" class="toast"></div>
 
 <script>
 const CONFIG = {
-  namaDia : "kamu",
+  namaDia : "via",
   namaKamu: "Satria",
   music:{ startTime: 120, volume: 35 }
 };
@@ -117,157 +125,558 @@ const CONFIG = {
 const audio = document.getElementById('bgMusic');
 const pill = document.getElementById('musicPill');
 let playing = false;
+
 audio.volume = CONFIG.music.volume / 100;
+
 audio.addEventListener('play', ()=> setPlaying(true));
 audio.addEventListener('pause', ()=> setPlaying(false));
-audio.addEventListener('error', ()=>{ pill.classList.add('hidden'); toast('file kon.mp3 tidak ditemukan 😅 pastikan filenya ada di folder yang sama'); });
-function startMusic(){ audio.currentTime = CONFIG.music.startTime || 0; audio.play().then(()=> pill.classList.remove('hidden')).catch(()=>{ pill.classList.remove('hidden'); toast('tap tombol 🎵 untuk memutar musik'); }); }
-function setPlaying(v){ playing = v; pill.classList.toggle('playing', v); }
-function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 3400); }
-document.getElementById('mMain').onclick = ()=>{ playing ? audio.pause() : audio.play(); };
+
+audio.addEventListener('error', ()=>{
+  pill.classList.add('hidden');
+  toast('file kon.mp3 nggak ketemu 😭 pastiin filenya ada di folder yang sama ya');
+});
+
+function startMusic(){
+  audio.currentTime = CONFIG.music.startTime || 0;
+  audio.play().then(()=>{
+    pill.classList.remove('hidden');
+  }).catch(()=>{
+    pill.classList.remove('hidden');
+    toast('tap tombol 🎵 dulu buat play the song');
+  });
+}
+
+function setPlaying(v){
+  playing = v;
+  pill.classList.toggle('playing', v);
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove('show'), 3400);
+}
+
+document.getElementById('mMain').onclick = ()=>{
+  playing ? audio.pause() : audio.play();
+};
 
 function typeWriter(text, el, cb, i=0){
   if(!el || !document.body.contains(el)) return;
-  if(i < text.length){ el.textContent += text.charAt(i); setTimeout(()=> typeWriter(text, el, cb, i+1), 22); }
+
+  if(i < text.length){
+    el.textContent += text.charAt(i);
+    setTimeout(()=> typeWriter(text, el, cb, i+1), 22);
+  }
   else if(cb) setTimeout(cb, 400);
 }
 
 async function saveAsImage(btn){
-  btn.disabled = true; const originalText = btn.textContent; btn.textContent = '⏳ menyimpan...';
+  btn.disabled = true;
+
+  const originalText = btn.textContent;
+  btn.textContent = '⏳ saving...';
+
   try {
-    const canvas = await html2canvas(card, { backgroundColor:'#ffe9f0', scale:2, useCORS:true, logging:false });
-    const link = document.createElement('a'); link.download = `kuis-kamu-${Date.now()}.png`; link.href = canvas.toDataURL('image/png'); link.click();
-    toast('✅ Gambar tersimpan! tinggal share ke story 💕');
-  } catch(e){ toast('Gagal menyimpan 😅 coba lagi ya'); console.error(e); }
-  btn.disabled = false; btn.textContent = originalText;
+    const canvas = await html2canvas(card, {
+      backgroundColor:'#ffe9f0',
+      scale:2,
+      useCORS:true,
+      logging:false
+    });
+
+    const link = document.createElement('a');
+    link.download = `kuis-via-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    toast('✅ saved! tinggal share ke story 💕');
+
+  } catch(e){
+    toast('Gagal save 😭 coba sekali lagi ya');
+    console.error(e);
+  }
+
+  btn.disabled = false;
+  btn.textContent = originalText;
 }
 
 const CATS = {
-  A:{name:'tim santai', emoji:'☁️', bar:'#8fb8ff', desc:'kencan ideal kamu itu yang pelan-pelan: tempat cozy, makanan hangat, dan ngobrol panjang sampai lupa waktu. kebetulan, Satria lagi buka lowongan lawan ngobrol profesional. 😌', note:'catatan: paling cocok dilakukan berdua, bukan sendiri.'},
-  B:{name:'tim seru', emoji:'🎢', bar:'#ffb347', desc:'kencan ideal kamu itu penuh kejutan: keliling kota, coba hal random, ketawa sampai lupa jam. cocok banget — Satria juga alergi sama rencana yang terlalu rapi. 😆', note:'efek samping: kemungkinan nyasar 40%, kemungkinan ketawa 100%.'},
-  C:{name:'tim jajan', emoji:'🍢', bar:'#7ed6a5', desc:'kencan ideal kamu itu food tour: dari pinggir jalan sampai hidden gem, semua kita cobain. rumusnya jelas — perut kenyang, hati senang. Satria siap jadi partner jajanmu. 🤝', note:'budget jajan: aman. semangat jajan: unlimited.'},
-  D:{name:'tim romantis', emoji:'🌇', bar:'#ff5e8a', desc:'kencan ideal kamu itu yang hangat: sunset, dessert, dan obrolan yang nggak mau selesai. oke, Satria catat baik-baik… biar nggak ada alasan buat gagal. 😉', note:'peringatan: bisa bikin senyum-senyum sendiri setelahnya.'},
+  A:{
+    name:'tim santai',
+    emoji:'☁️',
+    bar:'#8fb8ff',
+    desc:'kencan ideal via tuh yang slow and cozy: tempat comfy, makanan hangat, terus ngobrol panjang sampai lupa waktu. kebetulan, Satria lagi open slot buat jadi professional conversation partner. 😌',
+    note:'little note: paling perfect kalau dilakukan berdua, not solo.'
+  },
+
+  B:{
+    name:'tim seru',
+    emoji:'🎢',
+    bar:'#ffb347',
+    desc:'kencan ideal via tuh yang full surprise: keliling kota, coba random things, ketawa sampai lupa jam. cocok banget — Satria juga allergic sama plans yang terlalu rapi. 😆',
+    note:'side effect: kemungkinan nyasar 40%, kemungkinan ketawa 100%.'
+  },
+
+  C:{
+    name:'tim jajan',
+    emoji:'🍢',
+    bar:'#7ed6a5',
+    desc:'kencan ideal via tuh food tour: dari jajanan pinggir jalan sampai hidden gems, everything kita coba. simple formula — perut kenyang, hati happy. Satria siap jadi partner jajannya. 🤝',
+    note:'jajan budget: aman. jajan spirit: literally unlimited.'
+  },
+
+  D:{
+    name:'tim romantis',
+    emoji:'🌇',
+    bar:'#ff5e8a',
+    desc:'kencan ideal via tuh yang warm and sweet: sunset, dessert, plus ngobrol yang nggak pengen selesai. okay, Satria noted… biar next time nggak ada alasan buat gagal. 😉',
+    note:'warning: bisa bikin senyum-senyum sendiri setelahnya.'
+  }
 };
 
 const Q = [
-  {emoji:'🗓️', label:'vibe hari', text:'kalau kamu punya satu hari kosong bareng Satria, kamu pengennya…', choices:[
-    {label:'santai di tempat cozy ☁️', tag:'cozy & santai', cat:'A'}, {label:'keliling kota tanpa tujuan 🛵', tag:'keliling kota', cat:'B'},
-    {label:'wisata kuliner seharian 🍢', tag:'food tour seharian', cat:'C'}, {label:'sunset-an sambil ngobrol lama 🌇', tag:'sunset date', cat:'D'}]},
-  {emoji:'⏰', label:'jam berangkat', text:'berangkat jam berapa?', choices:[
-    {label:'pagi-pagi biar fresh ☀️', tag:'pagi fresh', cat:'B'}, {label:'siang aja, jangan terlalu pagi 😴', tag:'siang santai', cat:'A'},
-    {label:'sore, biar dapet golden hour ✨', tag:'sore golden hour', cat:'D'}, {label:'malam, city lights time 🌃', tag:'malam city lights', cat:'C'}]},
-  {emoji:'🚗', label:'transportasi', text:'kendaraan kita nanti:', choices:[
-    {label:'jalan kaki aja biar lama 🚶', tag:'jalan kaki', cat:'D'}, {label:'motor, boncengan seru 🛵', tag:'boncengan motor', cat:'B'},
-    {label:'mobil sambil nyetel playlist 🚗', tag:'mobil + playlist', cat:'A'}, {label:'apa aja boleh, yang penting jajan dulu 🥤', tag:'apa aja + jajan', cat:'C'}]},
-  {emoji:'🌧️', label:'kalau hujan', text:'tiba-tiba hujan. kamu bakal…', choices:[
-    {label:'neduh sambil ngopi, nunggu reda ☕', tag:'neduh + ngopi', cat:'A'}, {label:'terobos aja, seru-seruan 😆', tag:'terobos hujan', cat:'B'},
-    {label:'cari yang hangat, hujan + bakso juara 🍜', tag:'bakso time', cat:'C'}, {label:'payungan berdua pelan-pelan ☂️', tag:'payungan berdua', cat:'D'}]},
-  {emoji:'🍽️', label:'menu wajib', text:'menu wajib kita:', choices:[
-    {label:'pedas sampai nangis 🌶️', tag:'pedas nampol', cat:'B'}, {label:'hangat-hangat kayak bakso 🍲', tag:'hangat berkuah', cat:'A'},
-    {label:'dessert & es krim 🍦', tag:'dessert manis', cat:'D'}, {label:'street food random, gas terus 🍢', tag:'street food', cat:'C'}]},
-  {emoji:'🎧', label:'playlist', text:'playlist di jalan:', choices:[
-    {label:'lofi / indie yang santai ☁️', tag:'lofi santai', cat:'A'}, {label:'upbeat full senyum 🎉', tag:'upbeat seru', cat:'B'},
-    {label:'galau tipis tapi estetik 🎧', tag:'galau estetik', cat:'D'}, {label:'campur aduk, yang penting nyanyi 🎤', tag:'karaoke berjalan', cat:'C'}]},
-  {emoji:'💬', label:'topik ngobrol', text:'topik ngobrol favorit kamu:', choices:[
-    {label:'film / series / musik 🎬', tag:'film & musik', cat:'A'}, {label:'hal random & absurd 🤪', tag:'random absurd', cat:'B'},
-    {label:'makanan terenak yang pernah kamu coba 🍜', tag:'cerita makanan', cat:'C'}, {label:'mimpi & rencana masa depan ✨', tag:'mimpi masa depan', cat:'D'}]},
-  {emoji:'🎁', label:'voucher', text:'kamu dapet 1 voucher bebas pakai dari Satria. kamu pilih:', choices:[
-    {label:'dibawain kopi tiba-tiba ☕', tag:'voucher kopi', cat:'A'}, {label:'ditantang main sesuatu yang seru 🎢', tag:'voucher seru-seruan', cat:'B'},
-    {label:'ditraktir makan 🍽️', tag:'voucher traktir', cat:'C'}, {label:'ditemenin jalan seharian 🌇', tag:'voucher waktu', cat:'D'}]},
-  {emoji:'🌸', label:'bikin senyum', text:'hal kecil apa yang bisa bikin kamu senyum?', choices:[
-    {label:'obrolan nyambung sampai lupa waktu 🕰️', tag:'ngobrol panjang', cat:'A'}, {label:'diajak ngelakuin hal random 🛼', tag:'hal random', cat:'B'},
-    {label:'dibawain makanan tanpa diminta 🍫', tag:'dibawain makanan', cat:'C'}, {label:'chat "lagi apa?" yang tiba-tiba 📱', tag:'chat tiba-tiba', cat:'D'}]},
-  {emoji:'🌙', label:'akhir kencan', text:'di akhir kencan kita nanti, kamu bakal…', choices:[
-    {label:'cuma bilang "makasih ya" tapi mean it 🤍', tag:'makasih yang tulus', cat:'A'}, {label:'bilang "next kita jalan lagi ya!" 😄', tag:'ngajak next date', cat:'B'},
-    {label:'langsung cerita ke sahabat 👯‍♀️', tag:'lapor ke sahabat', cat:'C'}, {label:'senyum-senyum sendiri di jalan pulang 🙈', tag:'senyum-senyum', cat:'D'}]},
+
+  {
+    emoji:'🗓️',
+    label:'daily vibe',
+    text:'kalau via punya one free day bareng Satria, via pengennya…',
+    choices:[
+      {label:'chill di tempat cozy ☁️', tag:'cozy & chill', cat:'A'},
+      {label:'keliling kota no destination 🛵', tag:'city roaming', cat:'B'},
+      {label:'food hunting seharian 🍢', tag:'full-day food tour', cat:'C'},
+      {label:'sunset date sambil deep talk 🌇', tag:'sunset + deep talk', cat:'D'}
+    ]
+  },
+
+  {
+    emoji:'⏰',
+    label:'departure time',
+    text:'kalau jalan, berangkat jam berapa?',
+    choices:[
+      {label:'pagi-pagi biar fresh ☀️', tag:'fresh morning', cat:'B'},
+      {label:'siang aja, too early is illegal 😴', tag:'lazy noon', cat:'A'},
+      {label:'sore, golden hour wajib ✨', tag:'golden hour', cat:'D'},
+      {label:'malam, city lights era 🌃', tag:'city lights', cat:'C'}
+    ]
+  },
+
+  {
+    emoji:'🚗',
+    label:'transportation',
+    text:'kendaraan kita nanti:',
+    choices:[
+      {label:'jalan kaki aja, biar more time together 🚶', tag:'walk together', cat:'D'},
+      {label:'motor, boncengan sounds fun 🛵', tag:'motor ride', cat:'B'},
+      {label:'mobil sambil playlist-an 🚗', tag:'car + playlist', cat:'A'},
+      {label:'anything works, yang penting jajan dulu 🥤', tag:'anything + jajan', cat:'C'}
+    ]
+  },
+
+  {
+    emoji:'🌧️',
+    label:'rain situation',
+    text:'tiba-tiba hujan. via bakal…',
+    choices:[
+      {label:'neduh sambil ngopi, wait till it stops ☕', tag:'coffee + shelter', cat:'A'},
+      {label:'terobos aja, sounds fun 😆', tag:'rain adventure', cat:'B'},
+      {label:'cari yang warm, hujan + bakso = elite combo 🍜', tag:'bakso time', cat:'C'},
+      {label:'payungan berdua, slow walk ☂️', tag:'umbrella date', cat:'D'}
+    ]
+  },
+
+  {
+    emoji:'🍽️',
+    label:'must-have menu',
+    text:'menu wajib kita:',
+    choices:[
+      {label:'pedas sampai tears 🌶️', tag:'extra spicy', cat:'B'},
+      {label:'something warm kayak bakso 🍲', tag:'warm comfort food', cat:'A'},
+      {label:'dessert & ice cream, obviously 🍦', tag:'sweet dessert', cat:'D'},
+      {label:'random street food, gas terus 🍢', tag:'street food hunting', cat:'C'}
+    ]
+  },
+
+  {
+    emoji:'🎧',
+    label:'playlist',
+    text:'playlist sepanjang jalan:',
+    choices:[
+      {label:'lofi / indie yang chill ☁️', tag:'chill lofi', cat:'A'},
+      {label:'upbeat, full energy 🎉', tag:'upbeat vibes', cat:'B'},
+      {label:'galau dikit but aesthetic 🎧', tag:'aesthetic sad songs', cat:'D'},
+      {label:'mix random, yang penting sing along 🎤', tag:'sing-along playlist', cat:'C'}
+    ]
+  },
+
+  {
+    emoji:'💬',
+    label:'conversation topic',
+    text:'favorite topic buat ngobrol sama Satria:',
+    choices:[
+      {label:'film / series / music 🎬', tag:'movies & music', cat:'A'},
+      {label:'random stuff & absurd things 🤪', tag:'random & absurd', cat:'B'},
+      {label:'makanan terenak yang pernah dicoba 🍜', tag:'food stories', cat:'C'},
+      {label:'dreams & future plans ✨', tag:'future dreams', cat:'D'}
+    ]
+  },
+
+  {
+    emoji:'🎁',
+    label:'voucher',
+    text:'via dapet 1 free voucher dari Satria. via pilih:',
+    choices:[
+      {label:'dibawain kopi tiba-tiba ☕', tag:'surprise coffee', cat:'A'},
+      {label:'ditantang main something fun 🎢', tag:'fun challenge', cat:'B'},
+      {label:'ditraktir makan, no questions asked 🍽️', tag:'free meal', cat:'C'},
+      {label:'ditemenin jalan seharian 🌇', tag:'quality time', cat:'D'}
+    ]
+  },
+
+  {
+    emoji:'🌸',
+    label:'instant smile',
+    text:'hal kecil apa yang instantly bikin via senyum?',
+    choices:[
+      {label:'obrolan nyambung sampai lupa waktu 🕰️', tag:'long conversations', cat:'A'},
+      {label:'diajak ngelakuin random things 🛼', tag:'random activities', cat:'B'},
+      {label:'dibawain makanan without asking 🍫', tag:'surprise food', cat:'C'},
+      {label:'chat "lagi apa?" out of nowhere 📱', tag:'random check-in', cat:'D'}
+    ]
+  },
+
+  {
+    emoji:'🌙',
+    label:'end of the date',
+    text:'di akhir kencan kita nanti, via bakal…',
+    choices:[
+      {label:'cuma bilang "makasih ya" but genuinely mean it 🤍', tag:'genuine thanks', cat:'A'},
+      {label:'bilang "next kita jalan lagi ya!" 😄', tag:'next date', cat:'B'},
+      {label:'langsung spill everything ke bestie 👯‍♀️', tag:'tell the bestie', cat:'C'},
+      {label:'senyum-senyum sendiri sepanjang jalan pulang 🙈', tag:'smiling all the way home', cat:'D'}
+    ]
+  }
 ];
 
-let answers = []; let cur = null; const card = document.getElementById('card');
-function render(html){ card.classList.remove('pop'); void card.offsetWidth; card.innerHTML = html; card.classList.add('pop'); }
+let answers = [];
+let cur = null;
+const card = document.getElementById('card');
+
+function render(html){
+  card.classList.remove('pop');
+  void card.offsetWidth;
+  card.innerHTML = html;
+  card.classList.add('pop');
+}
 
 function buildResult(){
-  const counts = {A:0,B:0,C:0,D:0}; answers.forEach(a=>counts[a.cat]++);
+
+  const counts = {A:0,B:0,C:0,D:0};
+
+  answers.forEach(a=>counts[a.cat]++);
+
   let best=null, bestCount=-1;
-  for(let i=answers.length-1;i>=0;i--){ const c=answers[i].cat; if(counts[c]>bestCount){bestCount=counts[c]; best=c;} }
+
+  for(let i=answers.length-1;i>=0;i--){
+    const c=answers[i].cat;
+
+    if(counts[c]>bestCount){
+      bestCount=counts[c];
+      best=c;
+    }
+  }
+
   const t = CATS[best];
-  const bars = Object.entries(CATS).map(([k,c])=>{ const pct=counts[k]*10; return `<div class="stat"><span class="s-label">${c.emoji} ${c.name}</span><div class="s-bar"><i style="width:${pct}%; background:${c.bar}"></i></div><span class="s-pct">${pct}%</span></div>`; }).join('');
-  const rows = Q.map((q,i)=>`<div class="row"><span>${q.label}</span><b>${answers[i].tag}</b></div>`).join('');
+
+  const bars = Object.entries(CATS).map(([k,c])=>{
+    const pct=counts[k]*10;
+
+    return `<div class="stat">
+      <span class="s-label">${c.emoji} ${c.name}</span>
+      <div class="s-bar">
+        <i style="width:${pct}%; background:${c.bar}"></i>
+      </div>
+      <span class="s-pct">${pct}%</span>
+    </div>`;
+  }).join('');
+
+  const rows = Q.map((q,i)=>
+    `<div class="row">
+      <span>${q.label}</span>
+      <b>${answers[i].tag}</b>
+    </div>`
+  ).join('');
+
   return `<div class="big">${t.emoji}</div>
-    <div class="eyebrow">hasil dari 10 jawaban kamu</div>
-    <h1>kamu tuh ${t.name} ${t.emoji}</h1>
-    <div class="polaroid"><img src="gambar.png" alt="kita" onerror="this.parentElement.style.display='none'"><p>— buat kenang-kenangan sebelum hari H</p></div>
+
+    <div class="eyebrow">result from via's 10 answers</div>
+
+    <h1>via tuh ${t.name} ${t.emoji}</h1>
+
+    <div class="polaroid">
+      <img src="gambar.png" alt="kita" onerror="this.parentElement.style.display='none'">
+      <p>— a little memory before the big day</p>
+    </div>
+
     <p class="sub">${t.desc}</p>
+
     <div style="margin-top:18px">${bars}</div>
-    <div class="ticket"><div class="t-title">📋 resep kencan ideal versi kamu</div>${rows}<div class="barcode"></div></div>
+
+    <div class="ticket">
+      <div class="t-title">📋 via's ideal date recipe</div>
+      ${rows}
+      <div class="barcode"></div>
+    </div>
+
     <p class="note">${t.note}</p>
-    <p class="sub">jadi… resep ini tinggal dipraktikin. akhir pekan ini Satria jemput ya? detailnya kita obrolin bareng 😉</p>
-    <button class="btn save" data-save>📸 simpan hasil sebagai gambar</button>
-    <button class="btn primary" data-yes>mau! 😆</button>
-    <button class="btn ghost" data-no>nanti dulu ya 🙈</button>`;
+
+    <p class="sub">
+      so… the recipe is ready to be tested. 
+      this weekend, Satria jemput ya? 
+      detailnya kita figure out bareng 😉
+    </p>
+
+    <button class="btn save" data-save>
+      📸 save hasil as image
+    </button>
+
+    <button class="btn primary" data-yes>
+      I'm down! 😆
+    </button>
+
+    <button class="btn ghost" data-no>
+      maybe later ya 🙈
+    </button>`;
 }
 
 function show(key){
-  cur = key; let html='';
+
+  cur = key;
+  let html='';
+
   if(key==='start'){
+
     html = `<div class="big">💌</div>
-      <div class="eyebrow">litte adventure here</div>
-      <h1>hai, kamu 👋</h1>
+
+      <div class="eyebrow">a little adventure starts here</div>
+
+      <h1>hii, via 👋</h1>
+
       <p class="sub" id="typewriter"></p>
-      <p class="hint" id="hintText" style="opacity:0; transition:opacity .5s">ps: nyalain suaramu ya, ada lagu yang nemenin kamu milih 🎧</p>
-      <div class="prog"><i style="width:0%"></i></div>
-      <button class="btn primary" id="startBtn" data-go="0" style="opacity:0; transition:opacity .5s">mulai ✨</button>
-      <div class="sig">dari Satria 🙈</div>`;
+
+      <p class="hint" id="hintText" style="opacity:0; transition:opacity .5s">
+        ps: turn your volume on ya, ada lagu yang bakal nemenin via pilih-pilih 🎧
+      </p>
+
+      <div class="prog">
+        <i style="width:0%"></i>
+      </div>
+
+      <button class="btn primary" id="startBtn" data-go="0" style="opacity:0; transition:opacity .5s">
+        let's start ✨
+      </button>
+
+      <div class="sig">from Satria 🙈</div>`;
+
     render(html);
-    typeWriter("gw bikin 10 pertanyaan kecil buat kamu. jawab aja sejujurnya — nggak ada jawaban salah, kecuali milih nggak main. 😌",
+
+    typeWriter(
+      "gw made 10 little questions buat via. just answer honestly — there's no wrong answer, kecuali milih nggak main. 😌",
       document.getElementById('typewriter'),
-      ()=>{ const hint=document.getElementById('hintText'); const btn=document.getElementById('startBtn'); if(hint) hint.style.opacity='1'; if(btn) btn.style.opacity='1'; bind(); }
+      ()=>{
+        const hint=document.getElementById('hintText');
+        const btn=document.getElementById('startBtn');
+
+        if(hint) hint.style.opacity='1';
+        if(btn) btn.style.opacity='1';
+
+        bind();
+      }
     );
+
     return;
   }
-  else if(key==='result'){ html = buildResult(); }
+
+  else if(key==='result'){
+    html = buildResult();
+  }
+
   else if(key==='deal'){
-    html = `<div class="big">🤝</div><h1>DEAL!</h1>
-      <p class="sub">yesss! screenshot halaman ini sebagai bukti ya 😄 detail hari-H kita obrolin di chat — Satria janji nggak telat (kecuali macet, tapi itu salah jalannya).</p>
-      <p class="note">sampai ketemu akhir pekan ini!</p>
-      <button class="linklike" data-restart>↺ main lagi</button>`;
+
+    html = `<div class="big">🤝</div>
+
+      <h1>IT'S A DEAL! 💗</h1>
+
+      <p class="sub">
+        yesss! screenshot halaman ini as proof ya 😄
+        detail hari-H kita obrolin di chat —
+        Satria janji nggak telat 
+        (unless macet, but that's literally not my fault).
+      </p>
+
+      <p class="note">
+        see you this weekend, via! ✨
+      </p>
+
+      <button class="linklike" data-restart>
+        ↺ replay the quiz
+      </button>`;
   }
+
   else if(key==='later'){
-    html = `<div class="big">🌷</div><h1>santai aja…</h1>
-      <p class="sub">nggak ada paksaan kok. resepnya udah kesimpen rapi di sini — kapan pun kamu siap, tinggal bilang. 😊</p>
-      <button class="linklike" data-restart>↺ main lagi</button>`;
+
+    html = `<div class="big">🌷</div>
+
+      <h1>it's okay, via…</h1>
+
+      <p class="sub">
+        no pressure at all kok.
+        the recipe is safely saved here —
+        whenever you're ready, just let me know. 😊
+      </p>
+
+      <button class="linklike" data-restart>
+        ↺ play again
+      </button>`;
   }
+
   else{
+
     const q = Q[key];
-    html = `<div class="big">${q.emoji}</div><div class="eyebrow">soal ${key+1} dari 10</div><div class="prog"><i style="width:${key*10}%"></i></div><h1>${q.text}</h1>
-      ${q.choices.map((c,i)=>`<button class="btn" data-choice="${i}">${c.label}</button>`).join('')}
-      ${key>0?`<button class="linklike" data-back>↞ balik</button><span class="sep">·</span>`:''}
-      <button class="linklike" data-restart>↺ ulang</button>`;
+
+    html = `<div class="big">${q.emoji}</div>
+
+      <div class="eyebrow">
+        question ${key+1} of 10
+      </div>
+
+      <div class="prog">
+        <i style="width:${key*10}%"></i>
+      </div>
+
+      <h1>${q.text}</h1>
+
+      ${q.choices.map((c,i)=>
+        `<button class="btn" data-choice="${i}">
+          ${c.label}
+        </button>`
+      ).join('')}
+
+      ${key>0?
+        `<button class="linklike" data-back>↞ go back</button>
+         <span class="sep">·</span>`:''
+      }
+
+      <button class="linklike" data-restart>
+        ↺ restart
+      </button>`;
   }
-  render(html); bind();
+
+  render(html);
+  bind();
+
   if(key==='deal') burst();
 }
 
 function bind(){
-  card.querySelectorAll('[data-go]').forEach(b=> b.onclick = ()=>{ show(+b.dataset.go); startMusic(); });
-  card.querySelectorAll('[data-choice]').forEach(b=> b.onclick = ()=>{ const q=Q[cur], c=q.choices[+b.dataset.choice]; answers.push({tag:c.tag, cat:c.cat}); show(cur===9 ? 'result' : cur+1); });
-  card.querySelectorAll('[data-back]').forEach(b=> b.onclick = ()=>{ answers.pop(); show(cur-1); });
-  card.querySelectorAll('[data-yes]').forEach(b=> b.onclick = ()=> show('deal'));
-  card.querySelectorAll('[data-no]').forEach(b=> b.onclick = ()=> show('later'));
-  card.querySelectorAll('[data-save]').forEach(b=> b.onclick = ()=> saveAsImage(b));
-  card.querySelectorAll('[data-restart]').forEach(b=> b.onclick = ()=>{ answers = []; show('start'); });
+
+  card.querySelectorAll('[data-go]').forEach(b=>
+    b.onclick = ()=>{
+      show(+b.dataset.go);
+      startMusic();
+    }
+  );
+
+  card.querySelectorAll('[data-choice]').forEach(b=>
+    b.onclick = ()=>{
+      const q=Q[cur];
+      const c=q.choices[+b.dataset.choice];
+
+      answers.push({
+        tag:c.tag,
+        cat:c.cat
+      });
+
+      show(cur===9 ? 'result' : cur+1);
+    }
+  );
+
+  card.querySelectorAll('[data-back]').forEach(b=>
+    b.onclick = ()=>{
+      answers.pop();
+      show(cur-1);
+    }
+  );
+
+  card.querySelectorAll('[data-yes]').forEach(b=>
+    b.onclick = ()=> show('deal')
+  );
+
+  card.querySelectorAll('[data-no]').forEach(b=>
+    b.onclick = ()=> show('later')
+  );
+
+  card.querySelectorAll('[data-save]').forEach(b=>
+    b.onclick = ()=> saveAsImage(b)
+  );
+
+  card.querySelectorAll('[data-restart]').forEach(b=>
+    b.onclick = ()=>{
+      answers = [];
+      show('start');
+    }
+  );
 }
 
 function burst(){
+
   const em=['💖','💘','✨','🌸','💫'];
-  for(let i=0;i<40;i++){ const s=document.createElement('span'); s.className='confetti'; s.textContent=em[Math.floor(Math.random()*em.length)]; s.style.left=Math.random()*100+'vw'; s.style.fontSize=(14+Math.random()*18)+'px'; s.style.animationDuration=(2.6+Math.random()*2.4)+'s'; s.style.animationDelay=(Math.random()*0.8)+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),6500); }
+
+  for(let i=0;i<40;i++){
+
+    const s=document.createElement('span');
+
+    s.className='confetti';
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(14+Math.random()*18)+'px';
+    s.style.animationDuration=(2.6+Math.random()*2.4)+'s';
+    s.style.animationDelay=(Math.random()*0.8)+'s';
+
+    document.body.appendChild(s);
+
+    setTimeout(()=>s.remove(),6500);
+  }
 }
 
 (function(){
-  const hb=document.getElementById('hearts'), em=['💗','','💞','💕'];
-  for(let i=0;i<14;i++){ const h=document.createElement('span'); h.className='bg-heart'; h.textContent=em[i%4]; h.style.left=Math.random()*100+'%'; h.style.fontSize=(12+Math.random()*16)+'px'; h.style.opacity=.13; h.style.animationDuration=(9+Math.random()*9)+'s'; h.style.animationDelay=(-Math.random()*18)+'s'; hb.appendChild(h); }
+
+  const hb=document.getElementById('hearts');
+  const em=['💗','💓','💞','💕'];
+
+  for(let i=0;i<14;i++){
+
+    const h=document.createElement('span');
+
+    h.className='bg-heart';
+    h.textContent=em[i%4];
+
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=(12+Math.random()*16)+'px';
+    h.style.opacity=.13;
+    h.style.animationDuration=(9+Math.random()*9)+'s';
+    h.style.animationDelay=(-Math.random()*18)+'s';
+
+    hb.appendChild(h);
+  }
+
 })();
 
 show('start');
 </script>
+
 </body>
 </html>
