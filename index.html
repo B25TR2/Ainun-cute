@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffe9f0">
-<title>10 little questions buat via ✨</title>
+<title>10 little questions buat nisaa ✨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@
 
 <script>
 const CONFIG = {
-  namaDia : "via",
+  namaDia : "nisaa",
   namaKamu: "Satria",
   music:{ startTime: 120, volume: 35 }
 };
@@ -188,7 +188,7 @@ async function saveAsImage(btn){
     });
 
     const link = document.createElement('a');
-    link.download = `kuis-via-${Date.now()}.png`;
+    link.download = `kuis-nisaa-${Date.now()}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
 
@@ -208,7 +208,7 @@ const CATS = {
     name:'tim santai',
     emoji:'☁️',
     bar:'#8fb8ff',
-    desc:'kencan ideal via tuh yang slow and cozy: tempat comfy, makanan hangat, terus ngobrol panjang sampai lupa waktu. kebetulan, Satria lagi open slot buat jadi professional conversation partner. 😌',
+    desc:'kencan ideal nisaa tuh yang slow and cozy: tempat comfy, makanan hangat, terus ngobrol panjang sampai lupa waktu. kebetulan, Satria lagi open slot buat jadi professional conversation partner. 😌',
     note:'little note: paling perfect kalau dilakukan berdua, not solo.'
   },
 
@@ -216,7 +216,7 @@ const CATS = {
     name:'tim seru',
     emoji:'🎢',
     bar:'#ffb347',
-    desc:'kencan ideal via tuh yang full surprise: keliling kota, coba random things, ketawa sampai lupa jam. cocok banget — Satria juga allergic sama plans yang terlalu rapi. 😆',
+    desc:'kencan ideal nisaa tuh yang full surprise: keliling kota, coba random things, ketawa sampai lupa jam. cocok banget — Satria juga allergic sama plans yang terlalu rapi. 😆',
     note:'side effect: kemungkinan nyasar 40%, kemungkinan ketawa 100%.'
   },
 
@@ -224,7 +224,7 @@ const CATS = {
     name:'tim jajan',
     emoji:'🍢',
     bar:'#7ed6a5',
-    desc:'kencan ideal via tuh food tour: dari jajanan pinggir jalan sampai hidden gems, everything kita coba. simple formula — perut kenyang, hati happy. Satria siap jadi partner jajannya. 🤝',
+    desc:'kencan ideal nisaa tuh food tour: dari jajanan pinggir jalan sampai hidden gems, everything kita coba. simple formula — perut kenyang, hati happy. Satria siap jadi partner jajannya. 🤝',
     note:'jajan budget: aman. jajan spirit: literally unlimited.'
   },
 
@@ -232,7 +232,7 @@ const CATS = {
     name:'tim romantis',
     emoji:'🌇',
     bar:'#ff5e8a',
-    desc:'kencan ideal via tuh yang warm and sweet: sunset, dessert, plus ngobrol yang nggak pengen selesai. okay, Satria noted… biar next time nggak ada alasan buat gagal. 😉',
+    desc:'kencan ideal nisaa tuh yang warm and sweet: sunset, dessert, plus ngobrol yang nggak pengen selesai. okay, Satria noted… biar next time nggak ada alasan buat gagal. 😉',
     note:'warning: bisa bikin senyum-senyum sendiri setelahnya.'
   }
 };
@@ -242,7 +242,7 @@ const Q = [
   {
     emoji:'🗓️',
     label:'daily vibe',
-    text:'kalau via punya one free day bareng Satria, via pengennya…',
+    text:'kalau nisaa punya one free day bareng Satria, nisaa pengennya…',
     choices:[
       {label:'chill di tempat cozy ☁️', tag:'cozy & chill', cat:'A'},
       {label:'keliling kota no destination 🛵', tag:'city roaming', cat:'B'},
@@ -278,7 +278,7 @@ const Q = [
   {
     emoji:'🌧️',
     label:'rain situation',
-    text:'tiba-tiba hujan. via bakal…',
+    text:'tiba-tiba hujan. nisaa bakal…',
     choices:[
       {label:'neduh sambil ngopi, wait till it stops ☕', tag:'coffee + shelter', cat:'A'},
       {label:'terobos aja, sounds fun 😆', tag:'rain adventure', cat:'B'},
@@ -326,7 +326,7 @@ const Q = [
   {
     emoji:'🎁',
     label:'voucher',
-    text:'via dapet 1 free voucher dari Satria. via pilih:',
+    text:'nisaa dapet 1 free voucher dari Satria. nisaa pilih:',
     choices:[
       {label:'dibawain kopi tiba-tiba ☕', tag:'surprise coffee', cat:'A'},
       {label:'ditantang main something fun 🎢', tag:'fun challenge', cat:'B'},
@@ -338,7 +338,7 @@ const Q = [
   {
     emoji:'🌸',
     label:'instant smile',
-    text:'hal kecil apa yang instantly bikin via senyum?',
+    text:'hal kecil apa yang instantly bikin nisaa senyum?',
     choices:[
       {label:'obrolan nyambung sampai lupa waktu 🕰️', tag:'long conversations', cat:'A'},
       {label:'diajak ngelakuin random things 🛼', tag:'random activities', cat:'B'},
@@ -350,7 +350,7 @@ const Q = [
   {
     emoji:'🌙',
     label:'end of the date',
-    text:'di akhir kencan kita nanti, via bakal…',
+    text:'di akhir kencan kita nanti, nisaa bakal…',
     choices:[
       {label:'cuma bilang "makasih ya" but genuinely mean it 🤍', tag:'genuine thanks', cat:'A'},
       {label:'bilang "next kita jalan lagi ya!" 😄', tag:'next date', cat:'B'},
@@ -411,9 +411,9 @@ function buildResult(){
 
   return `<div class="big">${t.emoji}</div>
 
-    <div class="eyebrow">result from via's 10 answers</div>
+    <div class="eyebrow">result from nisaa's 10 answers</div>
 
-    <h1>via tuh ${t.name} ${t.emoji}</h1>
+    <h1>nisaa tuh ${t.name} ${t.emoji}</h1>
 
     <div class="polaroid">
       <img src="gambar.png" alt="kita" onerror="this.parentElement.style.display='none'">
@@ -425,7 +425,7 @@ function buildResult(){
     <div style="margin-top:18px">${bars}</div>
 
     <div class="ticket">
-      <div class="t-title">📋 via's ideal date recipe</div>
+      <div class="t-title">📋 nisaa's ideal date recipe</div>
       ${rows}
       <div class="barcode"></div>
     </div>
@@ -462,12 +462,12 @@ function show(key){
 
       <div class="eyebrow">a little adventure starts here</div>
 
-      <h1>hii, via 👋</h1>
+      <h1>hii, nisaa 👋</h1>
 
       <p class="sub" id="typewriter"></p>
 
       <p class="hint" id="hintText" style="opacity:0; transition:opacity .5s">
-        ps: turn your volume on ya, ada lagu yang bakal nemenin via pilih-pilih 🎧
+        ps: turn your volume on ya, ada lagu yang bakal nemenin nisaa pilih-pilih 🎧
       </p>
 
       <div class="prog">
@@ -483,7 +483,7 @@ function show(key){
     render(html);
 
     typeWriter(
-      "gw made 10 little questions buat via. just answer honestly — there's no wrong answer, kecuali milih nggak main. 😌",
+      "gw made 10 little questions buat nisaa. just answer honestly — there's no wrong answer, kecuali milih nggak main. 😌",
       document.getElementById('typewriter'),
       ()=>{
         const hint=document.getElementById('hintText');
@@ -517,7 +517,7 @@ function show(key){
       </p>
 
       <p class="note">
-        see you this weekend, via! ✨
+        see you this weekend, nisaa! ✨
       </p>
 
       <button class="linklike" data-restart>
@@ -529,7 +529,7 @@ function show(key){
 
     html = `<div class="big">🌷</div>
 
-      <h1>it's okay, via…</h1>
+      <h1>it's okay, nisaa…</h1>
 
       <p class="sub">
         no pressure at all kok.
